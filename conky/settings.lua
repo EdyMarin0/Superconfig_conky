@@ -2,15 +2,25 @@
 --
 -- Superconfig_conky Settings
 --
--- Version: 1.2.1
+-- Version: 1.3.0
 --
 -- Creator: Edy Marin
 --
 --==================================
 
 local cfg = {
+    -- modules to be used, must be strings separated by commas
+    -- Options: 'cpu'       - CPU utilisation and per core utilisation graph
+    --          'ram'       - RAM utilisation and total RAM installed, RAM utilisation graph
+    --          'gpu'       - GPU and VRAM utilisation, total VRAM available, GPU utilisation graph
+    --          'temp'      - CPU and GPU temperature, temperature graphs for CPU and GPU
+    --          'fans'      - fan speed
+    --          'drives'    - Storage used and total, I/O speeds, I/O speeds graph
+    --          'battery'   - Battery state and percentage, charge level graph
+    mod = {'cpu','ram','gpu','temp','fans','drives','battery'},
+
     -- placement
-    monitor = 1, -- ID of the monitor on which to be displayed
+    monitor = 0, -- ID of the monitor on which to be displayed
     monitor_dpi = 96, -- fallback value if the automated DPI calculator fails
 
     -- refresh rates
@@ -30,20 +40,23 @@ local cfg = {
     gpu_fan_id = 2,
 
     -- Drives
-    number_of_drives = 1, -- Select the number of drives to be displayed. Up to 4 maximum (hard coded. more drives require the code to be changed). Set to 0 to disable storage showing up
-    drive_name_1 = 'partuuid:0bc926b9-1ccb-421f-ba3a-e09298877969', -- Select the name of the drive to be monitored. Check for the specific name in your system ("sda" "nvme0n1"). Can accept labels ('label:PARTITION LABEL') or partuuid ('partuuid:YOUR PARTITION ID') formats for a more stable setup (device names can change on reboot)
-    drive_name_2 = 'nvme0n1', -- Example using drive name. Might change upon reboot
-    --drive_name_3 = 'label:Storage', -- Example using label. Not all drives/partitions have labels
-    drive_name_3 = 'nvme0n1',
-    drive_name_4 = 'nvme0n1',
+    number_of_drives = 1, -- Select the number of drives to be displayed. This can be expanded to any number of drives, as long as drive_name nad drive_path number of entries match
+
+    -- Select the name of the drive to be monitored. Check for the specific name in your system ("sda" "nvme0n1"). Can accept labels ('label:PARTITION LABEL') or partuuid ('partuuid:YOUR PARTITION ID') formats for a more stable setup (device names can change on reboot)
+    drive_name={
+        [1] = 'partuuid:0bc926b9-1ccb-421f-ba3a-e09298877969', -- Example using partuuid
+        [2] = 'nvme0n1', -- Example using drive name. Might change upon reboot
+        [3] = 'empty',
+        [4] = 'empty',
+    },
 
     -- Drive paths
     -- Number of non-empty values have to match the number of drives selected above
     drive_path = {
         [1] = '/', -- mount point for drive 1. Examples: '/', '/home', '/mnt/data', '/run/media/username/DriveLabel'
         [2] = '/',
-        [3] = '/',
-        [4] = '/',
+        [3] = 'empty',
+        [4] = 'empty',
     },
 
     -- Battery
