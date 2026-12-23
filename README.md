@@ -1,9 +1,10 @@
 # Superconfig_conky
-A custom Conky configuration that is very easy to configure to your liking
+A custom Conky configuration that is very easy to configure to your liking.\
+**NOW WITH MODULARITY**
 
 # Set-up
-Current release is intended to work with _conky_ 1.25.2-pre-6caddca3.
-KNOWN ISSUE: Wayland is now the default, but broken in the 1.25.2-pre-6caddca3 version. X11 is selected as the backend.
+Current release is intended to work with _conky_ 1.27.2.
+
 1. Instal _conky_ and _lm_sensors_.
 2. Download the _conky_ folder from this project or extract it from the latest release and drop it in your _~/.config/_ folder.
 3. Set up the python environment used for some scripts by running the following commands:
@@ -32,7 +33,18 @@ Some variable names are system specific for certain sensors (cpu temp sensor, fa
 
 **NOTE**: The current setup works only for NVidia GPUs. I cannot test a AMD GPU version on my system. If you have modified my code to work on AMD GPUs, please let me know, and I will add it to this project.
 
-### 2. Icons
+### 2. Modules (NEW)
+Superconfig_conky now supports enabling/disabling and reordering all the info blocks, now called modules. This can be achieved from _settings.lua_ by editing the list 'mod' (default "mod = {'cpu','ram','gpu','temp','fans','drives','battery'}"). \
+Available modules:\
+_'cpu'_:       Displays the total CPU utilisation, a (configurable) per core utilisation graph, and the dynamic icon\
+_'gpu'_:       Displays the total GPU utilisation, used and0 total VRAM, total GPU utilisation graph, and the dynamic icon\
+_'ram'_:       Displays the used and total system RAM, a total utilisation graph, and the dynamic icon\
+_'temp'_:      Displays the CPU and GPU temperatures, CPU and GPU temperature graphs, and the dynamic icon\
+_'fans'_:      Displays the current speed of installed fans. No icon. Might not work on certain systems\
+_'drives'_:    Displays the used and total space of a drive or partition (see section 5), the I/O of the drive/partition, graphs of the I/O speeds, and a static icon\
+_'battery'_:   Displays the battery state and charge percentage, a graph of charge percentage, and dynamic icon\
+
+### 3. Icons
 
 Two sets of icons are provided by default (with and without a background). To toggle between them, change the value of _ icon_var_ inside _settings.lua_.\
 \
@@ -71,7 +83,7 @@ To switch to your custom icon set, change _ icon_var_ inside _settings.lua_ to t
 If the custom icons have any size other than **40 * 40 px**, change the _icon_width_ and _icon_height_ inside _settings.lua_ to match your icons. All icons in a set must have the same size. You can find the original SVG used to create the icons inside _master_icons_. You can use those if you just want a simple color change of the icons.\
 This theme is set up to change the icons displayed based on thresholds (except for drives) found in _settings.lua_. To disable that, change the threshold to "101" (except for battery, which should be changed to "0").\
 
-### 3. Colors
+### 4. Colors
 The color of all of the elements can be changed from the _settings.lua_ file\
 \
 Currently _main_color_ and _accent_color_2_ are not used\
@@ -82,17 +94,15 @@ The color and transparency of the Conky window can be set via _window_color_ and
 \
 All colors take 6 character hex codes (without the \#) unless otherwise stated. Please see the comments inside _settings.lua_ for valid ranges.
 
-### 4. Drives
-Up to 4 drives can be monitored at the same time. They do not have to be different drives (see bellow). Specify the number of drives to be monitored via _number_of_drives_ in _settings.lua_.
+### 5. Drives
+By default, 4 drive entries are set up in _settings.lua_. This can be expanded by adding new list elements for both 'drive_name' and 'drive_path' in _settings.lua_. They do not have to be different drives (see bellow). Specify the number of drives to be monitored via _number_of_drives_ in _settings.lua_. Only the first X drives specfied in _number_of_drives_ will be displayed (if the "drives' module is enabled), regardless of how many entries 'drive_name' or 'drive_path' have.
 
 Inside _settings.lua_ specify the name of the drive (in _drive_name_ 1 through 4) as reported by _lsblk_ (e.g. _nvme0n1_, _sda_ etc.) or similar tools and the folder path where the drive is mounted (such as '/' or '/mnt/data/' etc.)/
-**NOTE**: Drive name can change in machines every boot. To avoid that, you can use partuuid or label (if available) for a more stable behaviour on reboot.\
+**NOTE**: Drive name can change in machines every boot. To avoid that, you can use partuuid or label (if available) for a more stable behavior on reboot.\
 The _drive_name_ dictates the drive to be monitored for reads & writes, while _drive_path_ selects the folder to be monitored for used & total space.\
-If you want two different folders of the same drive to be monitored for space, set the _drive_name_2_ (or 3/4) to the same name as _drive_name_1_, and specify the desired secondary folder to be monitored as _drive_path\_[2]_ (or 3/4).
+If you want two different folders of the same drive to be monitored for space, set the _drive_name\_[2]_ (or 3/4) to the same name as _drive_name\_[1]_, and specify the desired secondary folder to be monitored as _drive_path\_[2]_ (or 3/4).
 
-### 5. Battery
-Battery monitoring can be toggled via _display_battery_info_ in _settings.lua_. It is turned on ('1') by default. To turn it off, change _display_battery_info_ to any other value.
-
+### 6. Battery
 Battery name is required for proper monitoring. See the comments in _settings.lua_ for more details.\
 **NOTE**: A battery with "unknown" status will show as "Stand-by". If you have a max charge percentage set in your system, the battery status will be "unknown" once the max charge level is reached, and will show as "Stand-by".
 
