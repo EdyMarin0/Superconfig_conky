@@ -60,7 +60,6 @@ local cfg = {
     },
 
     -- Battery
-    display_battery_info = 1, -- Display battery info after the drives section. Any other value than '1' disables it
     battery_id = 'BAT1', -- battery ID as found in /sys/class/power_supply/
 
     -- Icon variants
