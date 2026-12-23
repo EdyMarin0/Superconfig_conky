@@ -2,7 +2,7 @@
 --
 -- Superconfig_conky Parameters
 --
--- For version 1.2
+-- For version 1.3
 --
 -- Creator: Edy Marin
 --
@@ -79,24 +79,9 @@ param.graph_offset = -(param.line_height / 2)
 
 -- Lua graphs position
 param.graph_position = settings.icon_height + 4 * param.line_height + param.graph_offset + settings.horizontal_line_offset
-param.battery_graph_position_x = settings.window_border_distance + settings.icon_width + settings.icon_gap
-param.battery_graph_position_y = 4 * settings.icon_height + 22 * param.line_height + settings.bar_height + 4 * param.graph_offset + 5 * settings.horizontal_line_offset + settings.number_of_drives * (5 * param.line_height + settings.icon_height + param.graph_offset + settings.horizontal_line_offset) + settings.window_border_distance + (settings.icon_height - settings.battery_graph_height) // 2
 
 -- Lua graph colours conversion
 param.graph_rgb = colors.hex_to_rgb(settings.graph_color, settings.graph_alpha)
 param.graph_background_rgb = colors.hex_to_rgb(settings.graph_background, settings.graph_background_alpha)
-
--- Icon positions
--- add one extra param.line_height for every text line in a section to every section following the one modified
-param.ram_icon_y = settings.icon_height + 4 * param.line_height + settings.bar_height + param.graph_offset + settings.horizontal_line_offset
-param.gpu_icon_y = 2 * settings.icon_height + 8 * param.line_height + settings.bar_height + 2 * param.graph_offset + 2 * settings.horizontal_line_offset
-param.temp_icon_y = 3 * settings.icon_height + 13 * param.line_height + settings.bar_height + 3 * param.graph_offset + 3 * settings.horizontal_line_offset
-param.drive_icon_y = {
-    [1] = 4 * settings.icon_height + 22 * param.line_height + settings.bar_height + 4 * param.graph_offset + 5 * settings.horizontal_line_offset,
-    [2] = 5 * settings.icon_height + 27 * param.line_height + settings.bar_height + 5 * param.graph_offset + 6 * settings.horizontal_line_offset,
-    [3] = 6 * settings.icon_height + 32 * param.line_height + settings.bar_height + 6 * param.graph_offset + 7 * settings.horizontal_line_offset,
-    [4] = 7 * settings.icon_height + 37 * param.line_height + settings.bar_height + 7 * param.graph_offset + 8 * settings.horizontal_line_offset,
-}
-param.battery_icon_y = 4 * settings.icon_height + 22 * param.line_height + settings.bar_height + 4 * param.graph_offset + 5 * settings.horizontal_line_offset + settings.number_of_drives * (5 * param.line_height + settings.icon_height + param.graph_offset + settings.horizontal_line_offset)
 
 return param
